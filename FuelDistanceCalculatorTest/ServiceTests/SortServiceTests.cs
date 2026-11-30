@@ -160,4 +160,64 @@ public class SortServiceTests : ServiceTestBase
         // Assert
         Assert.That(result.Count.Equals(originalCount), Is.True);
     }
+
+    [Test]
+    public void SortStations_WithOutFuelAmount_SortsFuelPriceThenDistance_Test()
+    {
+        // Arrange
+        var stations = new List<GasStation>
+        {
+            new GasStation { Name = "Station A", FuelTypePrice = 1.50m, Dist = 5.0 },
+            new GasStation { Name = "Station B", FuelTypePrice = 1.50m, Dist = 3.0 },
+            new GasStation { Name = "Station C", FuelTypePrice = 1.60m, Dist = 7.0 }
+        };
+
+        // Act
+        var result = SortService.SortStations(stations, SortModeEnum.fuelPrice);
+
+        // Assert
+        Assert.That(result[0].Name.Equals("Station B"), Is.True); // FuelTypePrice: 1.50, Dist: 3.0
+        Assert.That(result[1].Name.Equals("Station A"), Is.True); // FuelTypePrice: 1.50, Dist: 5.0
+        Assert.That(result[2].Name.Equals("Station C"), Is.True); // FuelTypePrice: 1.60
+    }
+
+    [Test]
+    public void SortStations_WithEqualTotalCost_SortsByDistance_Test()
+    {
+        // Arrange
+        var stations = new List<GasStation>
+        {
+            new GasStation { Name = "Station A", TotalCombinedCosts = 10.00m, Dist = 5.0 },
+            new GasStation { Name = "Station B", TotalCombinedCosts = 10.00m, Dist = 3.0 },
+            new GasStation { Name = "Station C", TotalCombinedCosts = 12.00m, Dist = 7.0 }
+        };
+
+        // Act
+        var result = SortService.SortStations(stations, SortModeEnum.totalCost);
+
+        // Assert
+        Assert.That(result[0].Name.Equals("Station B"), Is.True); // TotalCombinedCosts: 10.00, Dist: 3.0
+        Assert.That(result[1].Name.Equals("Station A"), Is.True); // TotalCombinedCosts: 10.00, Dist: 5.0
+        Assert.That(result[2].Name.Equals("Station C"), Is.True); // TotalCombinedCosts: 12.00
+    }
+
+    [Test]
+    public void SortStations_WithEqualDistance_SortsByFuelPrice_Test()
+    {
+        // Arrange
+        var stations = new List<GasStation>
+        {
+            new GasStation { Name = "Station A", Dist = 5.0, FuelTypePrice = 1.50m },
+            new GasStation { Name = "Station B", Dist = 5.0, FuelTypePrice = 1.40m },
+            new GasStation { Name = "Station C", Dist = 7.0, FuelTypePrice = 1.60m }
+        };  
+
+        // Act
+        var result = SortService.SortStations(stations, SortModeEnum.distance);
+
+        // Assert
+        Assert.That(result[0].Name.Equals("Station B"), Is.True); // Dist: 5.0, FuelTypePrice: 1.40
+        Assert.That(result[1].Name.Equals("Station A"), Is.True); // Dist: 5.0, FuelTypePrice: 1.50
+        Assert.That(result[2].Name.Equals("Station C"), Is.True); // Dist: 7.0, FuelTypePrice: 1.60
+    }
 }

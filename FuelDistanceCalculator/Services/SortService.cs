@@ -8,9 +8,9 @@ public static class SortService
     {
         return sortMode switch
         {
-            SortModeEnum.fuelPrice => stations.OrderBy(gs => gs.FuelTypePrice).ToList(),
-            SortModeEnum.totalCost => stations.OrderBy(gs => gs.TotalCombinedCosts).ToList(),
-            SortModeEnum.distance => stations.OrderBy(gs => gs.Dist).ToList(),
+            SortModeEnum.fuelPrice => stations.OrderBy(gs => gs.FuelTypePrice).ThenBy(gs=>gs.Dist).ToList(),
+            SortModeEnum.totalCost => stations.OrderBy(gs => gs.TotalCombinedCosts).ThenBy(gs=>gs.Dist).ToList(),
+            SortModeEnum.distance => stations.OrderBy(gs => gs.Dist).ThenBy(gs=>gs.FuelTypePrice).ToList(),
             _ => stations
         };
     }

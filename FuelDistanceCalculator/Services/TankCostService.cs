@@ -46,7 +46,7 @@ public static class TankCostService
                    .ToList();
 
             return gasStations
-                .OrderBy(station => station.FuelTypePrice ?? decimal.MaxValue).ToList();
+                .OrderBy(station => station.FuelTypePrice ?? decimal.MaxValue).ThenBy(station => station.Dist).ToList();
         }
         else
         {

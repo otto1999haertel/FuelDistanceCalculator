@@ -265,6 +265,28 @@ public class TankCostServiceTest : ServiceTestBase
         Assert.IsTrue(CheapestResultStations.Select(m => m.Name).SequenceEqual(expected));
     }
 
+    [Test]
+    public void GetCheapestGasStationWithOutFuelAmountSortsPriceThenDistanceTest()
+    {
+         List<GasStation> testData =  CheapestGasStationPerceantageDiscountTestCaseSource();
+        decimal fuelAmount = 0m; // Beispiel: 50 Liter
+        decimal pricePerKilometer = 0.25m; // Beispiel: 0,20 Euro pro Kilometer
+        string fuelTypeForAPI = "diesel";
+
+        List<GasStation> result = TankCostService.GetCheapestStation(testData, pricePerKilometer, fuelAmount, fuelTypeForAPI);
+        for(int i = 0; i < result.Count - 1; i++)
+        {
+            if (result[i].FuelTypePrice == result[i + 1].FuelTypePrice)
+            {
+                Assert.That(result[i].Dist, Is.LessThanOrEqualTo(result[i + 1].Dist));
+            }
+            else
+            {
+                Assert.That(result[i].FuelTypePrice, Is.LessThanOrEqualTo(result[i + 1].FuelTypePrice));
+            }
+        }
+    }
+
     private bool CheckOrderAscendingFuelAmountZero(List<GasStation> stations)
     {
         for (int i = 0; i < stations.Count - 1; i++)

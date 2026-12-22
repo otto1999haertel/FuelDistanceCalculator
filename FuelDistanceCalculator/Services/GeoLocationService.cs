@@ -352,7 +352,7 @@ public class GeoLocationService : BaseAPIKeyService, IGeoLocationService
         Console.WriteLine("End Coordinates: " + latitudeEnd + ", " + longitudeEnd);
         if (Mode == "Production")
         {
-            var url = $"https://api.openrouteservice.org/v2/directions/driving-car?api_key={APIKey}&start={longitudeStart},{latitudeStart}&end={longitudeEnd},{latitudeEnd}"; // Example: Munich center
+            var url = $"https://api.heigit.org/openrouteservice/v2/directions/driving-car?api_key={APIKey}&start={longitudeStart},{latitudeStart}&end={longitudeEnd},{latitudeEnd}"; // Example: Munich center
             var request = new HttpRequestMessage(HttpMethod.Get, url);
             request.Headers.Add("User-Agent", "FuelGo/1.0");
             var response = await HttpRequestClient.SendAsync(request);

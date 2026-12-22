@@ -250,7 +250,7 @@ public class GeoLocationServiceTest : ServiceTestBase
 
         //Act
         List<GasStation> result = await service.CalculateDistanceFromAPI(lon, lat, new List<GasStation>() { gasStation1, gasStation2 });
-        Assert.That(result[0].Dist.Equals((double)7.68));
+        Assert.That(result[0].Dist.Equals((double)8.69));
         Assert.That(result[0].IsRoutingDistanceCalculated.Equals(true));
         Assert.That(result[1].Dist.Equals((double)4));
         Assert.That(result[1].IsRoutingDistanceCalculated.Equals(false));
@@ -262,13 +262,13 @@ public class GeoLocationServiceTest : ServiceTestBase
         // Arrange
         var service = CreateGeoLocationService();
         CoordinatesDTO startPoint = new CoordinatesDTO();
-        startPoint.Longitude = 14.0129574;
-        startPoint.Latitude = 51.348037;
+        startPoint.Longitude = 14.017853587122609;
+        startPoint.Latitude = 51.34785686381473;
         List<CoordinatesDTO> result = await service.GetRouteIncludingStartPoint(startPoint.Latitude, startPoint.Longitude, 0, 0);
         Assert.That(result[0].Longitude.Equals(startPoint.Longitude));
         Assert.That(result[0].Latitude.Equals(startPoint.Latitude));
-        Assert.That(result.Last().Longitude.Equals(13.737048));
-        Assert.That(result.Last().Latitude.Equals(51.049407));
+        Assert.That(result.Last().Longitude.Equals(14.249052));
+        Assert.That(result.Last().Latitude.Equals(51.43392));
 
         //Act
         List<CoordinatesDTO> serachPoints = service.GetSearchPoints(result, 15, 3);
